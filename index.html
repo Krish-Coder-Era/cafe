@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cozy Brew Cafe – Delhi</title>
+  <meta name="description" content="Cozy cafe in Delhi serving specialty coffee, fresh pastries, and warm vibes. Visit us or order now!"/>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    :root {
+      --primary: #6F4E37;       /* warm coffee brown */
+      --primary-dark: #4A3728;
+      --accent: #A67C52;        /* lighter caramel */
+      --light: #FDFBF7;         /* creamy off-white */
+      --dark: #3C2F2F;
+      --gray: #7A6A5D;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:100%; scroll-behavior:smooth; }
+    body {
+      font-family:'Poppins',sans-serif;
+      line-height:1.6;
+      color:var(--dark);
+      background:var(--light);
+    }
+
+    header {
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:white;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+      transition:background 0.3s;
+    }
+    header.scrolled { background:rgba(255,255,255,0.98); }
+
+    nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      max-width:1200px;
+      margin:0 auto;
+      padding:clamp(0.8rem,4vw,1rem) 5%;
+    }
+
+    .logo {
+      font-size:clamp(1.4rem,5vw,1.8rem);
+      font-weight:700;
+      color:var(--primary);
+    }
+    .logo span { color:var(--accent); }
+
+    .nav-links {
+      display:flex;
+      gap:clamp(1.2rem,4vw,2.2rem);
+      list-style:none;
+    }
+    .nav-links a {
+      text-decoration:none;
+      color:var(--dark);
+      font-weight:500;
+      font-size:clamp(0.95rem,3vw,1rem);
+      transition:color 0.3s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color:var(--primary); }
+
+    .btn-cta {
+      background:var(--primary);
+      color:white;
+      padding:clamp(0.6rem,3vw,0.7rem) clamp(1.2rem,4vw,1.6rem);
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:clamp(0.95rem,3vw,1.05rem);
+      transition:all 0.3s;
+      white-space:nowrap;
+    }
+    .btn-cta:hover {
+      background:var(--primary-dark);
+      transform:translateY(-2px);
+    }
+
+    .menu-toggle { display:none; font-size:clamp(1.6rem,6vw,1.8rem); cursor:pointer; color:var(--dark); }
+
+    @media (max-width:768px) {
+      .menu-toggle { display:block; }
+      .nav-links {
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:white;
+        flex-direction:column;
+        align-items:center;
+        padding:clamp(1.5rem,6vw,2rem) 0;
+        gap:clamp(1.2rem,5vw,1.8rem);
+        transform:translateY(-120%);
+        transition:transform 0.4s ease;
+        box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      }
+      .nav-links.active { transform:translateY(0); }
+      .nav-links a { font-size:clamp(1.1rem,4.5vw,1.2rem); }
+    }
+
+    #hero {
+      min-height:80vh;
+      background:linear-gradient(rgba(111,78,55,0.55), rgba(111,78,55,0.45)),
+                 url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80') center/cover no-repeat;
+      color:white;
+      display:flex;
+      align-items:center;
+      text-align:center;
+      padding:clamp(5rem,15vw,8rem) 5% clamp(3rem,10vw,5rem);
+    }
+
+    .hero-content {
+      max-width:900px;
+      margin:0 auto;
+      padding:0 1rem;
+    }
+
+    .hero h1 {
+      font-size:clamp(2.4rem,9vw,4.8rem);
+      line-height:1.1;
+      margin-bottom:clamp(1rem,4vw,1.4rem);
+    }
+
+    .hero p {
+      font-size:clamp(1.1rem,4vw,1.35rem);
+      margin-bottom:clamp(1.5rem,5vw,2.2rem);
+      max-width:650px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    section {
+      padding:clamp(4rem,12vw,7rem) 5%;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    h2 {
+      text-align:center;
+      font-size:clamp(1.8rem,6vw,2.6rem);
+      margin-bottom:clamp(0.8rem,3vw,1.2rem);
+      color:var(--primary-dark);
+    }
+    h2 span { color:var(--accent); }
+
+    .grid-3 {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:clamp(1.5rem,5vw,2.5rem);
+      margin-top:clamp(2rem,6vw,4rem);
+    }
+
+    .card {
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .card img {
+      width:100%;
+      height:clamp(180px,35vw,240px);
+      object-fit:cover;
+    }
+
+    .card-content {
+      padding:clamp(1.2rem,4vw,1.8rem);
+      text-align:center;
+    }
+
+    .card h3 {
+      margin-bottom:0.8rem;
+      color:var(--primary-dark);
+      font-size:clamp(1.15rem,4vw,1.4rem);
+    }
+
+    .service-icon {
+      font-size:clamp(2.8rem,8vw,3.8rem);
+      color:var(--accent);
+      margin-bottom:clamp(0.8rem,3vw,1.2rem);
+    }
+
+    .testimonial {
+      background:white;
+      padding:clamp(1.2rem,4vw,2rem);
+      border-radius:12px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      font-style:italic;
+      font-size:clamp(0.95rem,3.5vw,1.08rem);
+    }
+
+    #cta {
+      background:var(--primary);
+      color:white;
+      text-align:center;
+    }
+
+    #cta .btn-cta {
+      background:white;
+      color:var(--primary);
+      font-size:clamp(1rem,4vw,1.25rem);
+      padding:clamp(0.8rem,3.5vw,1rem) clamp(1.8rem,6vw,2.8rem);
+      margin:clamp(1rem,4vw,1.5rem) 0;
+      display:inline-block;
+    }
+
+    footer {
+      background:var(--dark);
+      color:white;
+      padding:clamp(3rem,10vw,4rem) 5% 2rem;
+      text-align:center;
+    }
+
+    .footer-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:clamp(2rem,6vw,3rem);
+      max-width:1200px;
+      margin:0 auto 3rem;
+    }
+
+    .social a {
+      color:white;
+      font-size:clamp(1.4rem,5vw,1.6rem);
+      margin:0 0.8rem;
+      transition:color 0.3s;
+    }
+    .social a:hover { color:var(--accent); }
+    .fix{
+        padding: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Cozy<span>Brew</span></div>
+      
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Menu</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Visit Us</a></li>
+      </ul>
+
+      <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20reserve%20a%20table%20or%20order" class="btn-cta" target="_blank">Order / Reserve</a>
+      
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Your Perfect Cup, Our Passion</h1>
+      <p class="fix">Cozy cafe in Delhi serving handcrafted coffee, fresh bakes, and good vibes since 2020. Come unwind with us.</p>
+      <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20reserve%20a%20table%20or%20order" class="btn-cta" style="font-size:1.25rem; padding:1rem 2.8rem;">Order Now →</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Welcome to <span>Cozy Brew Cafe</span></h2>
+    <p style="text-align:center; max-width:800px; margin:0 auto 3rem; color:var(--gray);">
+      A warm corner in Delhi where great coffee meets great company. We source the finest beans, bake daily, and create a space to relax, work, or catch up with friends.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-content">
+          <i class="fas fa-coffee service-icon"></i>
+          <h3>Premium Beans</h3>
+          <p>Single-origin & blends roasted fresh for bold, smooth flavors.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <i class="fas fa-cookie service-icon"></i>
+          <h3>Fresh Bakes Daily</h3>
+          <p>Artisan pastries, cakes & sandwiches made in-house.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <i class="fas fa-users service-icon"></i>
+          <h3>Cozy Vibes</h3>
+          <p>Free Wi-Fi, power outlets, and a relaxed atmosphere all day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="background:#FDFBF7;">
+    <h2>Menu <span>Highlights</span></h2>
+    <div class="grid-3">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80" alt="Latte Art">
+        <div class="card-content">
+          <h3>Signature Latte</h3>
+          <p>Velvety espresso with steamed milk & beautiful latte art.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559056199-8c995180c167?auto=format&fit=crop&q=80" alt="Cold Brew">
+        <div class="card-content">
+          <h3>Cold Brew</h3>
+          <p>Smooth, slow-steeped for 18 hours – refreshing & bold.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1550617931-eb3a88e8457e?auto=format&fit=crop&q=80" alt="Croissant">
+        <div class="card-content">
+          <h3>Butter Croissant</h3>
+          <p>Flaky, golden, baked fresh every morning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>What Our <span>Guests Say</span></h2>
+    <div class="grid-3">
+      <div class="testimonial">
+        <p>“Best cappuccino in Delhi! The ambiance is so cozy – perfect for work or dates.”</p>
+        <p style="margin-top:1rem; font-weight:600; color:var(--primary);">— Ananya, Connaught Place</p>
+      </div>
+      <div class="testimonial">
+        <p>“Fresh pastries and friendly staff. My go-to spot for weekend brunches.”</p>
+        <p style="margin-top:1rem; font-weight:600; color:var(--primary);">— Rohan, South Delhi</p>
+      </div>
+      <div class="testimonial">
+        <p>“Love the vibe and the coffee quality. Highly recommend the cold brew!”</p>
+        <p style="margin-top:1rem; font-weight:600; color:var(--primary);">— Priya, Gurgaon</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <h2 style="color:white;">Craving a Cozy Break?</h2>
+    <p style="margin:1.5rem auto; max-width:600px;">Drop by, order takeaway, or reserve your favorite corner table!</p>
+    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20order%20or%20reserve" class="btn-cta">WhatsApp Us Now</a>
+    <br><br>
+    <p>Or call: <strong>+91 99999 99999</strong></p>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Cozy Brew Cafe</h3>
+        <p>45 Hauz Khas Village<br>New Delhi - 110016</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul style="list-style:none; line-height:2.2;">
+          <li><a href="#services" style="color:#d4c4b0; text-decoration:none;">Menu</a></li>
+          <li><a href="#about" style="color:#d4c4b0; text-decoration:none;">About Us</a></li>
+          <li><a href="#testimonials" style="color:#d4c4b0; text-decoration:none;">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><i class="fas fa-phone"></i> +91 99999 99999</p>
+        <p><i class="fas fa-envelope"></i> hello@cozybrew.in</p>
+        <p><i class="fas fa-clock"></i> Mon–Sun: 8 AM – 11 PM</p>
+      </div>
+    </div>
+    <div class="social">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p style="margin-top:2rem; font-size:0.9rem; opacity:0.8;">
+      © 2026 Cozy Brew Cafe. Brewed with love in Delhi.
+    </p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 200;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === `#${current}`) a.classList.add('active');
+      });
+
+      document.querySelector('header').classList.toggle('scrolled', scrollY > 50);
+    });
+  </script>
+</body>
+</html>
